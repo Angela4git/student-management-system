@@ -1,4 +1,4 @@
-# Student Management System - STEP 2
+# Student Management System - STEP 3
 import json
 import os
 
@@ -71,6 +71,28 @@ def add_student():
     print(f"✅ Student '{name}' added successfully!")
     print(f"   Student ID: {new_id}")
 
+def view_students():
+    """Display all students in a table format"""
+    print("\n--- ALL STUDENTS ---")
+    
+    # Check if there are any students
+    if not students:
+        print("No students found. Please add some students first.")
+        return
+    
+    # Print table header
+    print("=" * 60)
+    print(f"{'ID':<5} {'Name':<20} {'Age':<5} {'Grade':<10}")
+    print("=" * 60)
+    
+    # Print each student in a row
+    for student in students:
+        print(f"{student['id']:<5} {student['name']:<20} {student['age']:<5} {student['grade']:<10}")
+    
+    # Print table footer
+    print("=" * 60)
+    print(f"Total students: {len(students)}")
+
 def main():
     print("🎓 Welcome to Student Management System!")
     
@@ -84,7 +106,7 @@ def main():
         if choice == "1":
             add_student()
         elif choice == "2":
-            print("View students feature coming next!")
+            view_students()  # NOW THIS CALLS THE REAL FUNCTION!
         elif choice == "3":
             print("💾 Saving data...")
             save_students()
