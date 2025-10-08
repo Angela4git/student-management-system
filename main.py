@@ -1,4 +1,4 @@
-# Student Management System - STEP 3
+# Student Management System
 import json
 import os
 
@@ -33,13 +33,14 @@ def save_students():
         print(f"❌ Error saving students: {e}")
 
 def display_menu():
-    print("\n" + "=" * 40)
-    print("    STUDENT MANAGEMENT SYSTEM")
-    print("=" * 40)
+    print("\n" + "=" * 50)
+    print("        STUDENT MANAGEMENT SYSTEM")
+    print("=" * 50)
     print("1. Add Student")
     print("2. View Students")
-    print("3. Exit")
-    print("=" * 40)
+    print("3. Update Student")  # NEW!
+    print("4. Exit")
+    print("=" * 50)
 
 def add_student():
     """Add a new student to the system"""
@@ -93,6 +94,70 @@ def view_students():
     print("=" * 60)
     print(f"Total students: {len(students)}")
 
+def update_student():
+    """Update a student's information"""
+    print("\n--- UPDATE STUDENT ---")
+    
+    # First, check if there are any students
+    if not students:
+        print("❌ No students found. Please add students first.")
+        return
+    
+    # Show all students so user can see which IDs exist
+    print("Current students:")
+    view_students()
+    
+    try:
+        student_id = int(input("\nEnter the ID of the student to update: "))
+    except ValueError:
+        print("❌ Error: Please enter a valid number for ID.")
+        return
+    
+    # Search for the student
+    student_found = None
+    for student in students:
+        if student['id'] == student_id:
+            student_found = student
+            break
+    
+    # If student not found
+    if student_found is None:
+        print(f"❌ Error: No student found with ID {student_id}")
+        return
+    
+    # Show current details
+    print(f"\n📋 Current details for Student ID {student_id}:")
+    print(f"Name: {student_found['name']}")
+    print(f"Age: {student_found['age']}")
+    print(f"Grade: {student_found['grade']}")
+    
+    print("\nEnter new details (press Enter to keep current value):")
+    
+    # Update Name
+    new_name = input(f"New name [{student_found['name']}]: ").strip()
+    if new_name:  # If user typed something (not empty)
+        student_found['name'] = new_name
+        print("✅ Name updated!")
+    
+    # Update Age
+    new_age = input(f"New age [{student_found['age']}]: ").strip()
+    if new_age:
+        try:
+            student_found['age'] = int(new_age)
+            print("✅ Age updated!")
+        except ValueError:
+            print("❌ Invalid age. Keeping current age.")
+    
+    # Update Grade
+    new_grade = input(f"New grade [{student_found['grade']}]: ").strip()
+    if new_grade:
+        student_found['grade'] = new_grade
+        print("✅ Grade updated!")
+    
+    # Save changes to file
+    save_students()
+    print(f"\n🎉 Student ID {student_id} updated successfully!")
+
 def main():
     print("🎓 Welcome to Student Management System!")
     
@@ -101,19 +166,21 @@ def main():
     
     while True:
         display_menu()
-        choice = input("Enter your choice (1-3): ")
+        choice = input("Enter your choice (1-4): ")  # Updated to 1-4
         
         if choice == "1":
             add_student()
         elif choice == "2":
-            view_students()  # NOW THIS CALLS THE REAL FUNCTION!
-        elif choice == "3":
+            view_students()
+        elif choice == "3":  # NEW!
+            update_student()
+        elif choice == "4":  # Updated from 3 to 4
             print("💾 Saving data...")
             save_students()
             print("👋 Goodbye!")
             break
         else:
-            print("❌ Invalid choice. Please enter 1-3.")
+            print("❌ Invalid choice. Please enter 1-4.")  # Updated to 1-4
         
         input("\nPress Enter to continue...")
 
