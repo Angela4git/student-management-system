@@ -1,4 +1,4 @@
-# Student Management System
+# Student Management System - STEP 5
 import json
 import os
 
@@ -38,8 +38,9 @@ def display_menu():
     print("=" * 50)
     print("1. Add Student")
     print("2. View Students")
-    print("3. Update Student")  # NEW!
-    print("4. Exit")
+    print("3. Update Student")
+    print("4. Delete Student")  # NEW!
+    print("5. Exit")
     print("=" * 50)
 
 def add_student():
@@ -158,6 +159,55 @@ def update_student():
     save_students()
     print(f"\n🎉 Student ID {student_id} updated successfully!")
 
+def delete_student():
+    """Delete a student from the system"""
+    print("\n--- DELETE STUDENT ---")
+    
+    # First, check if there are any students
+    if not students:
+        print("❌ No students found. Nothing to delete.")
+        return
+    
+    # Show all students so user can see which IDs exist
+    print("Current students:")
+    view_students()
+    
+    try:
+        student_id = int(input("\nEnter the ID of the student to delete: "))
+    except ValueError:
+        print("❌ Error: Please enter a valid number for ID.")
+        return
+    
+    # Search for the student
+    student_to_delete = None
+    for student in students:
+        if student['id'] == student_id:
+            student_to_delete = student
+            break
+    
+    # If student not found
+    if student_to_delete is None:
+        print(f"❌ Error: No student found with ID {student_id}")
+        return
+    
+    # Show student details and confirm deletion
+    print(f"\n⚠  WARNING: You are about to PERMANENTLY delete:")
+    print(f"   ID: {student_to_delete['id']}")
+    print(f"   Name: {student_to_delete['name']}")
+    print(f"   Age: {student_to_delete['age']}")
+    print(f"   Grade: {student_to_delete['grade']}")
+    
+    confirm = input("\nAre you sure you want to delete this student? (type 'YES' to confirm): ")
+    
+    if confirm == "YES":
+        # Remove the student from the list
+        students.remove(student_to_delete)
+        # Save the updated list to file
+        save_students()
+        print(f"✅ Student '{student_to_delete['name']}' deleted successfully!")
+    else:
+        print("❌ Deletion cancelled. Student was NOT deleted.")
+
 def main():
     print("🎓 Welcome to Student Management System!")
     
@@ -166,21 +216,23 @@ def main():
     
     while True:
         display_menu()
-        choice = input("Enter your choice (1-4): ")  # Updated to 1-4
+        choice = input("Enter your choice (1-5): ")  # Updated to 1-5
         
         if choice == "1":
             add_student()
         elif choice == "2":
             view_students()
-        elif choice == "3":  # NEW!
+        elif choice == "3":
             update_student()
-        elif choice == "4":  # Updated from 3 to 4
+        elif choice == "4":  # NEW!
+            delete_student()
+        elif choice == "5":  # Updated from 4 to 5
             print("💾 Saving data...")
             save_students()
             print("👋 Goodbye!")
             break
         else:
-            print("❌ Invalid choice. Please enter 1-4.")  # Updated to 1-4
+            print("❌ Invalid choice. Please enter 1-5.")  # Updated to 1-5
         
         input("\nPress Enter to continue...")
 
